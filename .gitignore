@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+# Runs, generated configurations, frame caches, and outputs; none are distributed.
+runs/
+runs_smoke/
+generated_configs*/
+aggregates/
+frame_cache/
+outputs/
+orchestration_logs/
+influence/
+benchmarks/

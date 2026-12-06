@@ -1,0 +1,33 @@
+"""Public LP-SN utilities."""
+
+from .lpsn_neuron import LPSpikingNeuron, build_causal_exp_kernel, soft_reset_correction
+from .lpsn_variants import (
+    CORE_LPSN_VARIANTS,
+    DEFAULT_VARIANT,
+    DIAGNOSTIC_LPSN_VARIANTS,
+    LPSN_ALIASES,
+    LPSN_VARIANTS,
+    TEMPORAL_PROFILE_BY_SOFT_RESET_STRATEGY,
+    available_variants,
+    build_lpsn_neuron,
+    canonical_variant,
+    temporal_profile_for_strategy,
+    variant_config,
+)
+
+__all__ = [
+    "DEFAULT_VARIANT",
+    "CORE_LPSN_VARIANTS",
+    "DIAGNOSTIC_LPSN_VARIANTS",
+    "LPSN_ALIASES",
+    "LPSN_VARIANTS",
+    "LPSpikingNeuron",
+    "TEMPORAL_PROFILE_BY_SOFT_RESET_STRATEGY",
+    "available_variants",
+    "build_causal_exp_kernel",
+    "build_lpsn_neuron",
+    "canonical_variant",
+    "soft_reset_correction",
+    "temporal_profile_for_strategy",
+    "variant_config",
+]

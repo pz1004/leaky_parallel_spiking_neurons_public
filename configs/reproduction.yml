@@ -1,0 +1,43 @@
+# Named command sequences for the main study and the architecture and component study.
+# docs/reproduction.md lists every command, including the prespecified studies, analyses, tables, and figures.
+targets:
+  - name: smoke
+    commands:
+      - [python, -m, experiments.cli, prepare, --dataset, synthetic, --data-root, ., --output, manifests/synthetic.json]
+      - [python, -m, experiments.cli, train, --config, configs/smoke.yml]
+      - [python, -m, experiments.cli, evaluate, --config, configs/smoke.yml]
+      - [python, -m, experiments.cli, analyze, --runs-root, runs_smoke, --output, aggregates/smoke.csv]
+  - name: prepare_splits
+    commands:
+      - [python, -m, experiments.cli, prepare, --dataset, cifar10_dvs, --data-root, ../data, --output, manifests/cifar10_dvs.json]
+      - [python, -m, experiments.cli, prepare, --dataset, dvs_gesture, --data-root, ../data, --output, manifests/dvs_gesture.json]
+      - [python, -m, experiments.cli, prepare, --dataset, hardvs, --data-root, ../data, --output, manifests/hardvs.json]
+      - [python, -m, experiments.expand_matrix, --spec, configs/studies.yml, --data-root, ../data, --manifests-root, manifests, --output, generated_configs]
+  - name: main_study
+    commands:
+      - [python, scripts/main_study/run_study_matrix.py, --workers, "4", --execute]
+      - [python, scripts/main_study/run_diagnostics.py, --workers, "3", --execute]
+      - [python, -m, experiments.cli, analyze, --runs-root, runs/main, --output, aggregates/results.csv]
+      - [python, scripts/main_study/aggregate_diagnostics.py]
+      - [python, scripts/main_study/audit_main_study.py, --require-diagnostics]
+  - name: architecture_study_preparation
+    commands:
+      - [python, scripts/architectures/prepare.py, --execute]
+  - name: architecture_study_training
+    commands:
+      - [python, scripts/architectures/run.py, --execute]
+      - [python, scripts/architectures/audit.py]
+  - name: measurements
+    commands:
+      - [python, scripts/main_study/measure_gpu_energy.py]
+      - [python, scripts/main_study/diagnose_checkpoints.py]
+      - [python, scripts/main_study/diagnose_checkpoints.py, --layers]
+      - [python, scripts/execution/benchmark_implementations.py]
+      - [python, scripts/reset/run_reset_intervention.py]
+  - name: architecture_study_summaries
+    commands:
+      - [python, scripts/architectures/aggregate.py]
+      - [python, scripts/main_study/summarize_layer_diagnostics.py]
+      - [python, scripts/execution/summarize_execution_comparison.py]
+      - [python, scripts/reset/summarize_reset_intervention.py]
+      - [python, scripts/architectures/summarize_optimization.py]

@@ -1,0 +1,48 @@
+{
+  "dataset": "cifar10_dvs",
+  "split": "val",
+  "split_hash": "98c54f454a2236737bf5c43c2251fe08b5743df98260e575365f51c312da616f",
+  "selection": "the first record of each class and the second record of six classes, in a fixed hash order",
+  "ids": [
+    "airplane/cifar10_airplane_714.npz",
+    "automobile/cifar10_automobile_415.npz",
+    "bird/cifar10_bird_940.npz",
+    "cat/cifar10_cat_512.npz",
+    "deer/cifar10_deer_413.npz",
+    "dog/cifar10_dog_486.npz",
+    "frog/cifar10_frog_758.npz",
+    "horse/cifar10_horse_837.npz",
+    "ship/cifar10_ship_739.npz",
+    "truck/cifar10_truck_503.npz",
+    "truck/cifar10_truck_250.npz",
+    "ship/cifar10_ship_221.npz",
+    "cat/cifar10_cat_544.npz",
+    "dog/cifar10_dog_127.npz",
+    "horse/cifar10_horse_344.npz",
+    "deer/cifar10_deer_293.npz"
+  ],
+  "labels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    9,
+    8,
+    3,
+    5,
+    7,
+    4
+  ],
+  "tensor_sha256": {
+    "8": "9e1dd73f8cf0f9abfcb6ab18462075b93fbbb2b043c13158dcea8516488ed4b6",
+    "16": "6542d0a9af6bec80345b35c6f6ac63349eb9bd3226123137f5f29a4dc0be7fd7",
+    "32": "4794975ab240abdfdfcc13242c9a0c2a8394ca22c4888da252fc40235a699ae7",
+    "64": "4d0935b7d770c588c6bcaf8daa275dccd338eb342d19bbbbe1827a04a2d22821"
+  }
+}
